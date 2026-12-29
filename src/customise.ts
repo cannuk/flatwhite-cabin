@@ -1,21 +1,21 @@
 // Applies the user's `customise` settings (from the in-card Customise mode) to the resolved config. Pure.
-export type CardKey = 'weather' | 'rooms' | 'media' | 'coffee' | 'tv' | 'calendar' | 'waste' | 'lights' | 'covers' | 'doors' | 'climate' | 'dishwasher' | 'tesla' | 'vacuum' | 'printer' | 'network' | 'energy' | 'camera';
+export type CardKey = 'weather' | 'rooms' | 'media' | 'coffee' | 'tv' | 'calendar' | 'waste' | 'lights' | 'covers' | 'doors' | 'climate' | 'dishwasher' | 'tesla' | 'vacuum' | 'printer' | 'network' | 'energy' | 'camera' | 'rain' | 'tanks' | 'pump' | 'water' | 'trend';
 /**
  * The overview's default order: exactly what home.css's `.bento > … { order }` rules give (network shares 6 with
  * the lights, the printer 9 with the vacuum and the camera 10 with electricity; ties go by the order home.ts appends them). With no saved order the
  * CSS lays the overview out; this list only numbers the cards once an order is saved or while customising.
  */
-export const CARD_KEYS: CardKey[] = ['weather', 'rooms', 'media', 'coffee', 'tv', 'calendar', 'waste', 'lights', 'network', 'covers', 'doors', 'climate', 'dishwasher', 'tesla', 'vacuum', 'printer', 'camera', 'energy'];
+export const CARD_KEYS: CardKey[] = ['rain', 'weather', 'rooms', 'tanks', 'pump', 'water', 'trend', 'media', 'coffee', 'tv', 'calendar', 'waste', 'lights', 'network', 'covers', 'doors', 'climate', 'dishwasher', 'tesla', 'vacuum', 'printer', 'camera', 'energy'];
 /** The cards `placement:` can put on a room page. */
-export type ApplianceKey = Exclude<CardKey, 'weather' | 'rooms' | 'media' | 'calendar' | 'waste' | 'lights' | 'covers' | 'doors' | 'climate'>;
-export const APPLIANCE_KEYS: ApplianceKey[] = ['coffee', 'tv', 'dishwasher', 'tesla', 'vacuum', 'printer', 'network', 'energy', 'camera'];
+export type ApplianceKey = Exclude<CardKey, 'rain' | 'weather' | 'rooms' | 'media' | 'calendar' | 'waste' | 'lights' | 'covers' | 'doors' | 'climate'>;
+export const APPLIANCE_KEYS: ApplianceKey[] = ['coffee', 'tv', 'dishwasher', 'tesla', 'vacuum', 'printer', 'network', 'energy', 'camera', 'tanks', 'pump', 'water', 'trend'];
 
 export type CustomiseConfig = {
   rooms?: { order?: string[]; hidden?: string[]; names?: Record<string, string>; icons?: Record<string, string> };
   overview?: { order?: CardKey[]; hidden?: CardKey[] };
   hidden_entities?: string[];
 };
-export type Room = { id: string; name: string; icon: string };
+export type Room = { id: string; name: string; icon: string; /** The icon's colour in Rooms; otherwise one is picked by position. */ color?: string };
 
 export function customiseRooms(rooms: Room[], c?: CustomiseConfig): { all: Room[]; visible: Room[] } {
   const r = c?.rooms;

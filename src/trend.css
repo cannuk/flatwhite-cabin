@@ -1,0 +1,11 @@
+.trends { min-height: 300px; }
+.series { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 8px; }
+.series .well-value { font-size: 28px; }
+.chart { position: relative; flex: 1; min-height: 110px; margin-right: 34px; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.s0 { stroke: var(--pumped); } .s1 { stroke: var(--used); }
+.rule { position: absolute; left: 0; right: -34px; height: 1px; background: color-mix(in srgb, var(--fg) 13%, transparent); }
+.rule span { position: absolute; right: 0; bottom: 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--fg); opacity: .4; pointer-events: none; }
+.axis { display: flex; justify-content: space-between; margin-right: 34px; font-size: 11px; font-weight: 600; color: var(--muted); }

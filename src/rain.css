@@ -1,0 +1,9 @@
+.rain { flex-direction: row; align-items: center; gap: 24px; padding: 18px 24px; }
+.rain .glyph { background: var(--pumped); color: #fff; }
+.words { display: flex; align-items: center; gap: 14px; flex: 0 1 340px; min-width: 0; }
+.words h2 { font-size: 18px; line-height: 1.25; }
+.shape { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.minutes { display: flex; align-items: flex-end; gap: 2px; height: 44px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); }
+.minutes i { flex: 1; min-width: 0; height: calc(var(--h, 0) * 1%); border-radius: 3px 3px 0 0; background: var(--pumped); }
+.times { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); }
+@container (max-width: 640px) { .rain { flex-direction: column; align-items: stretch; gap: 14px; } .words { flex: none; } }

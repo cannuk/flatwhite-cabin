@@ -119,8 +119,17 @@ h1 { font-size: 40px; font-weight: 700; letter-spacing: -.035em; line-height: 1.
 .bento > .lights-section, .bento > .glances, .bento > .empty-room { grid-column: 1 / -1; }
 flatwhite-coffee-card, .media-card { min-height: 380px; }
 /* Overview composition: weather wide beside the rooms; listening, coffee and TV; lights; dishwasher, car, vacuum. */
+.bento > flatwhite-rain-card { order: 0; grid-column: 1 / -1; }
 .bento > flatwhite-weather-card { order: 1; grid-column: span 8; }
 .bento > .rooms-card { order: 2; }
+/* Water: tanks and the pump share a row, then water use beside the temperatures. */
+.bento > .tanks-section { order: 2; grid-column: span 8; display: grid; grid-template-columns: repeat(var(--tanks, 1), minmax(0, 1fr)); gap: 20px; }
+.bento > flatwhite-pump-card { order: 2; } .bento > flatwhite-water-card { order: 2; grid-column: span 8; } .bento > flatwhite-trend-card { order: 2; }
+.bento:not(.room-page):has(> .tanks-section):has(> .media-card):not(:has(> flatwhite-coffee-card, > flatwhite-tv-card)) > .lights-section { grid-column: span 8; display: flex; flex-direction: column; }
+@container (min-width: 1061px) { .bento:not(.room-page):has(> .tanks-section):has(> .media-card):not(:has(> flatwhite-coffee-card, > flatwhite-tv-card)) > .lights-section > .lights-grid { flex: 1; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 1060px) { .bento:not(.room-page):has(> .tanks-section):has(> .media-card) > .lights-section.lights-section.lights-section { grid-column: 1 / -1; } }
+.bento.room-page > .tanks-section, .bento.room-page > flatwhite-water-card { grid-column: span 7; }
+.bento.room-page > flatwhite-pump-card { grid-column: span 5; grid-row: span 2; }
 .bento > .media-card { order: 3; } .bento > flatwhite-coffee-card { order: 4; } .bento > flatwhite-tv-card { order: 5; }
 .bento > .lights-section { order: 6; }
 .bento > flatwhite-dishwasher-card { order: 7; } .bento > flatwhite-tesla-card { order: 8; } .bento > flatwhite-vacuum-card { order: 9; }
@@ -463,11 +472,14 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 /* ---------- Responsive (by available width, not device) ---------- */
 @container (max-width: 1060px) {
   .bento > * { grid-column: span 6; }
-  .bento > flatwhite-weather-card { grid-column: 1 / -1; }
+  .bento > :is(flatwhite-weather-card, .tanks-section, flatwhite-water-card), .bento.room-page > :is(.tanks-section, flatwhite-water-card, flatwhite-pump-card) { grid-column: 1 / -1; }
   .clock { font-size: 52px; }
 }
 @container (max-width: 680px) {
   .bento.bento > *, .bento.room-page > * { grid-column: 1 / -1; }
+  .bento > .tanks-section { gap: 12px; }
+  /* A phone shows one card at a time: the tanks come first (after any rain). */
+  .bento:not(.room-page) > .tanks-section { order: 0; }
   /* The four-appliance pairing rule above is more specific than `.bento.bento > *`; one column here too. */
   .bento:not(.room-page):has(> flatwhite-printer-card) > :is(flatwhite-dishwasher-card, flatwhite-tesla-card, flatwhite-vacuum-card, flatwhite-printer-card), .bento.room-page > flatwhite-printer-card { grid-column: 1 / -1; }
   h1 { font-size: 30px; }
@@ -581,6 +593,8 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 
 /* Rooms sits beside the weather: let the weather set the row's height and scroll the room list inside it. */
 .bento > .rooms-card { height: 0; min-height: 100%; }
+/* Two columns: the tanks move up under the weather, so Rooms has the pump beside it to take its height from. */
+@container (min-width: 681px) and (max-width: 1060px) { .bento:not(.room-page) > .tanks-section { order: 1; } .bento:has(> .tanks-section) > .rooms-card { min-height: max(100%, 320px); } }
 .rooms-list { min-height: 0; }
 @container (max-width: 680px) { .bento > .rooms-card { height: auto; min-height: 0; } }
 

@@ -1,7 +1,7 @@
 {
-  "name": "flatwhite-ha",
-  "version": "1.5.2",
-  "description": "Flatwhite: a Liquid Glass dashboard for Home Assistant.",
+  "name": "flatwhite-cabin",
+  "version": "1.0.0",
+  "description": "Flatwhite for Home Assistant, with water tank, pump, water use, rain and temperature cards.",
   "keywords": [
     "home-assistant",
     "lovelace",
@@ -10,11 +10,11 @@
     "dashboard",
     "liquid-glass"
   ],
-  "homepage": "https://github.com/flatwhiteflow/flatwhite-ha#readme",
-  "bugs": "https://github.com/flatwhiteflow/flatwhite-ha/issues",
+  "homepage": "https://github.com/cannuk/flatwhite-cabin#readme",
+  "bugs": "https://github.com/cannuk/flatwhite-cabin/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/flatwhiteflow/flatwhite-ha.git"
+    "url": "git+https://github.com/cannuk/flatwhite-cabin.git"
   },
   "license": "MIT",
   "type": "module",
@@ -29,7 +29,6 @@
     "build": "bun build src/index.ts --outfile dist/flatwhite-home.js --minify --target browser",
     "check": "tsc -p . --noEmit",
     "test": "TZ=Europe/Dublin bun test",
-    "prepublishOnly": "bun run check && bun run build",
     "test:e2e": "bun run build && node tools/e2e/run.mjs"
   },
   "devDependencies": {
@@ -38,5 +37,6 @@
     "happy-dom": "^21.0.4",
     "playwright": "^1.65.2",
     "typescript": "^5.6.0"
-  }
+  },
+  "private": true
 }

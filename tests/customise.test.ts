@@ -50,15 +50,16 @@ describe('overviewOrder', () => {
 
 describe('default overview order', () => {
   test('is the order the overview always had: lights then network, vacuum then printer', () => {
-    expect(CARD_KEYS).toEqual(['weather', 'rooms', 'media', 'coffee', 'tv', 'calendar', 'waste', 'lights', 'network', 'covers', 'doors', 'climate', 'dishwasher', 'tesla', 'vacuum', 'printer', 'camera', 'energy']);
+    expect(CARD_KEYS).toEqual(['rain', 'weather', 'rooms', 'tanks', 'pump', 'water', 'trend', 'media', 'coffee', 'tv', 'calendar', 'waste', 'lights', 'network', 'covers', 'doors', 'climate', 'dishwasher', 'tesla', 'vacuum', 'printer', 'camera', 'energy']);
   });
   test("matches home.css's `.bento > … { order }` rules, ties broken by the order home.ts appends the cards", () => {
     const css = readFileSync(new URL('../src/home.css', import.meta.url), 'utf8');
     const selector: Record<CardKey, string> = {
       weather: 'flatwhite-weather-card', rooms: '.rooms-card', coffee: 'flatwhite-coffee-card', media: '.media-card', lights: '.lights-section', covers: '.covers-section', calendar: '.calendar-section', waste: '.waste-section', doors: '.doors-section', climate: '.climate-section', tv: 'flatwhite-tv-card',
       dishwasher: 'flatwhite-dishwasher-card', tesla: 'flatwhite-tesla-card', vacuum: 'flatwhite-vacuum-card', printer: 'flatwhite-printer-card', network: 'flatwhite-network-card', energy: 'flatwhite-energy-card', camera: 'flatwhite-camera-card',
+      rain: 'flatwhite-rain-card', tanks: '.tanks-section', pump: 'flatwhite-pump-card', water: 'flatwhite-water-card', trend: 'flatwhite-trend-card',
     };
-    const appended: CardKey[] = ['weather', 'rooms', 'coffee', 'media', 'lights', 'covers', 'doors', 'climate', 'tv', 'dishwasher', 'tesla', 'vacuum', 'printer', 'network', 'camera', 'energy', 'calendar', 'waste'];
+    const appended: CardKey[] = ['weather', 'rooms', 'rain', 'tanks', 'pump', 'water', 'trend', 'coffee', 'media', 'lights', 'covers', 'doors', 'climate', 'tv', 'dishwasher', 'tesla', 'vacuum', 'printer', 'network', 'camera', 'energy', 'calendar', 'waste'];
     const rank = (k: CardKey) => {
       const m = css.match(new RegExp(`(?:^|[\\s}])\\.bento > ${selector[k].replace('.', '\\.')} \\{ order: (\\d+)`, 'm'));
       expect(m).not.toBeNull();
@@ -77,7 +78,7 @@ describe('isDefaultOverviewOrder', () => {
   });
   test('an order that comes out the same as the default is the default', () => {
     expect(isDefaultOverviewOrder({ overview: { order: [...CARD_KEYS] } })).toBe(true);
-    expect(isDefaultOverviewOrder({ overview: { order: ['weather', 'rooms'] } })).toBe(true);
+    expect(isDefaultOverviewOrder({ overview: { order: ['rain', 'weather', 'rooms'] } })).toBe(true);
   });
   test('any other order is not', () => {
     expect(isDefaultOverviewOrder({ overview: { order: ['energy'] } })).toBe(false);

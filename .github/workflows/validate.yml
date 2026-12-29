@@ -5,8 +5,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "17 4 * * 1"
   workflow_dispatch:
 
 jobs:
@@ -40,23 +38,3 @@ jobs:
           name: browser-test-results
           path: artifacts/e2e/
           retention-days: 7
-  hacs:
-    # Flatwhite ships its built bundle as a release asset. PR branches have no release.
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      # HACS downloads hacs.json from GitHub and reports a failed download as an invalid file, so try twice.
-      # A real problem fails both times.
-      - uses: hacs/action@main
-        id: hacs
-        continue-on-error: true
-        with:
-          category: plugin
-      - name: Wait before retrying
-        if: steps.hacs.outcome == 'failure'
-        run: sleep 30
-      - name: Retry HACS validation
-        if: steps.hacs.outcome == 'failure'
-        uses: hacs/action@main
-        with:
-          category: plugin

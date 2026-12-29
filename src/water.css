@@ -1,0 +1,19 @@
+.water { min-height: 300px; }
+.head-figures { display: flex; gap: 22px; }
+.figure { display: grid; gap: 1px; text-align: right; }
+.figure .well-label { overflow: visible; }
+.day { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.plot { position: relative; flex: 1; min-height: 130px; display: grid; grid-template-columns: repeat(var(--days, 14), minmax(0, 1fr)); margin-right: 34px; }
+.grid { position: absolute; left: 0; right: -34px; height: 1px; background: color-mix(in srgb, var(--fg) 13%, transparent); pointer-events: none; }
+.grid.base { background: color-mix(in srgb, var(--fg) 28%, transparent); }
+.grid span { position: absolute; right: 0; bottom: 3px; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.column { display: flex; flex-direction: column; min-width: 0; border-radius: 10px; }
+.bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 2px; }
+.bar { flex: 0 1 12px; min-width: 2px; border-radius: 4px 4px 0 0; height: calc(var(--h, 0) * 1%); }
+.bar.pumped { background: var(--pumped); } .bar.used { background: var(--used); }
+.tag { height: 22px; line-height: 24px; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); overflow: hidden; white-space: nowrap; }
+.column.picked { background: var(--well); }
+.column.picked .tag { color: var(--fg); }
+.month { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .bar { transition: height .6s cubic-bezier(.2, .8, .2, 1); } }
+@container (max-width: 520px) { header { flex-direction: column; } .figure { text-align: left; } .column:nth-last-of-type(even) .tag { visibility: hidden; } }

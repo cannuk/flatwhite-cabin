@@ -1,0 +1,40 @@
+/* The level card: the panel itself is the vessel. Water stands inside the glass, a few pixels in from the rim. */
+.tank { min-height: 300px; overflow: hidden; --water-1: #8fc4ff; --water-2: #5ba3f3; --water-3: #2f7fe0; --water-o: .62; }
+.tank.dark { --water-1: #5a9ff0; --water-2: #3a7fd4; --water-3: #1d4f97; --water-o: .66; }
+.tank.low { --water-1: #ffd08a; --water-2: #ffb648; --water-3: #e58a1c; }
+.tank.low.dark { --water-1: #e0a04e; --water-2: #b9771f; --water-3: #7d4a0c; }
+.tank.stale { --water-1: #c3cad4; --water-2: #a9b3c0; --water-3: #8b97a8; --water-o: .45; }
+.tank.stale.dark { --water-1: #7d8590; --water-2: #626a75; --water-3: #474e58; }
+.tank > .vessel { position: absolute; inset: 6px; z-index: 0; border-radius: 28px; overflow: hidden; pointer-events: none; }
+/* Opaque layers under one group opacity, so overlapping waves never add up to a darker band. */
+.fluid { position: absolute; inset: 0; opacity: var(--water-o); transform: translateY(calc(100% - var(--fill, 0) * 1%)); }
+.tank.empty .fluid { visibility: hidden; }
+.depth { position: absolute; inset: 0; background: linear-gradient(180deg, var(--water-2), var(--water-3) 85%); }
+.wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 12px; display: block; overflow: visible; }
+.wave path { fill: var(--water-2); }
+.wave.back path { fill: var(--water-1); }
+.wave .meniscus { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.scale { position: absolute; right: 0; bottom: 0; top: 0; width: 44px; }
+.mark { position: absolute; right: 10px; display: flex; align-items: center; gap: 6px; transform: translateY(50%); font-size: 11px; font-weight: 600; color: var(--fg); opacity: .5; font-variant-numeric: tabular-nums; }
+.mark::after { content: ''; width: 10px; height: 1.5px; border-radius: 1px; background: currentColor; }
+.readout { margin-top: auto; display: block; border-radius: 14px; max-width: calc(100% - 44px); }
+.readout .hero { display: block; font-size: 60px; }
+.readout .detail { display: block; margin-top: 8px; font-size: 15px; font-weight: 650; }
+.readout .seen { display: block; margin-top: 2px; font-size: 13px; font-weight: 550; color: var(--fg); opacity: .78; }
+.trend { display: grid; gap: 4px; max-width: calc(100% - 44px); }
+.trend svg { display: block; width: 100%; height: 44px; overflow: visible; }
+.trend path { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .75; }
+.trend span { font-size: 12px; font-weight: 600; opacity: .78; }
+:host([expanded]) .tank { min-height: 420px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fluid { transition: transform 1.4s cubic-bezier(.3, 1, .4, 1); }
+  .wave { animation: drift 16s linear infinite; }
+  .wave.back { animation-duration: 23s; animation-direction: reverse; }
+  .tank.moving .wave { animation-duration: 6s; } .tank.moving .wave.back { animation-duration: 9s; }
+  .tank.stale .wave { animation: none; }
+}
+:host([effects="reduced"]) .wave { animation: none; }
+:host([effects="reduced"]) .fluid { transition: none; }
+@keyframes drift { to { transform: translateX(-50%); } }
+/* Narrow (two tanks on a phone): the marks stay, their numbers go, and the text gets the width. */
+@container (max-width: 300px) { .tank { padding: 20px 18px; } .readout .hero { font-size: 48px; } .readout, .trend { max-width: 100%; } .readout .detail { font-size: 14px; } .mark { font-size: 0; gap: 0; } }

@@ -10,6 +10,11 @@ import {FlatwhitePrinterCard} from './printer';
 import {FlatwhiteNetworkCard} from './network';
 import {FlatwhiteEnergyCard} from './energy';
 import {FlatwhiteCameraCard} from './camera';
+import {FlatwhiteTankCard} from './tank';
+import {FlatwhitePumpCard} from './pump';
+import {FlatwhiteWaterCard} from './water';
+import {FlatwhiteRainCard} from './rain';
+import {FlatwhiteTrendCard} from './trend';
 if(!customElements.get('flatwhite-coffee-card'))customElements.define('flatwhite-coffee-card',FlatwhiteCoffeeCard);
 // The home card creates the Tesla card with `new`, so the element must be defined before any home card builds.
 if(!customElements.get('flatwhite-tesla-card'))customElements.define('flatwhite-tesla-card',FlatwhiteTeslaCard);
@@ -21,6 +26,7 @@ if(!customElements.get('flatwhite-network-card'))customElements.define('flatwhit
 if(!customElements.get('flatwhite-energy-card'))customElements.define('flatwhite-energy-card',FlatwhiteEnergyCard);
 if(!customElements.get('flatwhite-camera-card'))customElements.define('flatwhite-camera-card',FlatwhiteCameraCard);
 if(!customElements.get('flatwhite-weather-card'))customElements.define('flatwhite-weather-card',FlatwhiteWeatherCard);
+for(const [name,element] of [['tank',FlatwhiteTankCard],['pump',FlatwhitePumpCard],['water',FlatwhiteWaterCard],['rain',FlatwhiteRainCard],['trend',FlatwhiteTrendCard]] as const)if(!customElements.get(`flatwhite-${name}-card`))customElements.define(`flatwhite-${name}-card`,element);
 if(!customElements.get('flatwhite-home-card'))customElements.define('flatwhite-home-card',FlatwhiteHomeCard);
 const registry=(window as any).customCards||((window as any).customCards=[]);
 if(!registry.some((c:any)=>c.type==='flatwhite-coffee-card'))registry.push({type:'flatwhite-coffee-card',name:'La Marzocco',description:'Micra, original Mini and Mini R. Real finishes and machine controls.',preview:true});
