@@ -1,6 +1,6 @@
 {
   "name": "flatwhite-cabin",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "description": "Flatwhite for Home Assistant, with water tank, pump, water use, rain and temperature cards.",
   "keywords": [
     "home-assistant",

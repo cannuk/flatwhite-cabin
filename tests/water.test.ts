@@ -116,6 +116,11 @@ describe('on the dashboard', () => {
     const pumping = show(hass({ 'sensor.level': [80], 'switch.pump': ['on'] }));
     expect(pumping.querySelector('.rooms-summary')!.textContent).toBe('1 active');
   });
+  test('the room names scroll inside the bar, so its rim stays around them', () => {
+    const bar = show(hass({})).querySelector('main > .dock-bar')!;
+    expect([...bar.children].map(c => c.className)).toEqual(['dock']);
+    expect(bar.querySelectorAll('.dock > .nav-item').length).toBe(2);
+  });
   test('with `control: admin` only an administrator gets the pump button', () => {
     for (const is_admin of [true, false]) {
       const pump = new cards.pump(); pump.setAttribute('expanded', ''); pump.setConfig({ switch: 'switch.pump', control: 'admin' }); document.body.append(pump);

@@ -29,7 +29,7 @@ async function callLog(page) { return page.evaluate(() => harness.calls); }
 async function clear(page) { await page.evaluate(() => harness.clearCalls()); }
 async function configure(page, config) { await page.evaluate(config => harness.configure(config), config); }
 async function screenshot(locator, name) {
-  const dock=locator.page().locator('flatwhite-home-card').locator('.dock');
+  const dock=locator.page().locator('flatwhite-home-card').locator('.dock-bar');
   await dock.evaluate(e=>e.style.visibility='hidden');
   try { await locator.screenshot({path:`${output}/${name}.png`,animations:'disabled'}); }
   finally { await dock.evaluate(e=>e.style.removeProperty('visibility')); }
