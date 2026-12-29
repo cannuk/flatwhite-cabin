@@ -49,7 +49,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .dname { font-size: 15px; font-weight: 650; }
 .dglyph { color: var(--tint); display: grid; place-items: center; }
 .dglyph ha-icon { --mdc-icon-size: 24px; }
-.drain { font-size: 12px; font-weight: 700; color: var(--water); }
+.drain { font-size: 12px; font-weight: 700; color: var(--water); white-space: nowrap; }
 .dlow { font-size: 15px; font-weight: 600; color: var(--muted); text-align: right; }
 .dhigh { font-size: 15px; font-weight: 650; }
 .bar { position: relative; height: 6px; border-radius: 999px; background: var(--track); }
@@ -64,5 +64,5 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .temp { font-size: 52px; }
   .glyph { width: 64px; height: 64px; }
   .glyph ha-icon { --mdc-icon-size: 58px; }
-  .day { grid-template-columns: 44px 26px 36px 26px minmax(40px, 1fr) 26px; gap: 6px; }
+  .day { grid-template-columns: 44px 26px 50px 28px minmax(40px, 1fr) 26px; gap: 6px; }
 }

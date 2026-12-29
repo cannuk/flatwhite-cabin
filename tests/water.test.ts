@@ -106,6 +106,16 @@ describe('on the dashboard', () => {
     expect(root.querySelector('h1')!.textContent).toBe('Water');
     expect((inside(root, 'flatwhite-pump-card').querySelector('.more') as HTMLElement).hidden).toBe(false);
   });
+  test('a tank level is shown in the room row without making the room count as active', () => {
+    const quiet = show(hass({ 'sensor.level': [80], 'switch.pump': ['off'] }));
+    expect(quiet.querySelector('.room-detail')!.textContent).toBe('Main 80%');
+    expect(quiet.querySelector('.rooms-summary')!.textContent).toBe('All quiet');
+    (quiet.querySelector('.room-open') as HTMLElement).click();
+    expect(quiet.textContent).toContain('Main 80%');
+    expect(quiet.textContent).not.toContain('Nothing connected here yet');
+    const pumping = show(hass({ 'sensor.level': [80], 'switch.pump': ['on'] }));
+    expect(pumping.querySelector('.rooms-summary')!.textContent).toBe('1 active');
+  });
   test('with `control: admin` only an administrator gets the pump button', () => {
     for (const is_admin of [true, false]) {
       const pump = new cards.pump(); pump.setAttribute('expanded', ''); pump.setConfig({ switch: 'switch.pump', control: 'admin' }); document.body.append(pump);

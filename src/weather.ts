@@ -36,8 +36,16 @@ const WORDS: Record<string, string> = {
   hail: 'Hail', windy: 'Windy', 'windy-variant': 'Windy', exceptional: 'Severe weather',
 };
 
+/** Rain amount in the unit the weather entity reports. Amounts too small to matter (under about 0.5 mm a day) give ''. */
+export function rainAmount(value: number | undefined, unit: string | undefined, hourly = false) {
+  const v = value ?? 0;
+  if (unit === 'in') return v >= (hourly ? 0.01 : 0.02) ? (v >= 1 ? v.toFixed(1) : v.toFixed(2)) + (hourly ? '' : ' in') : '';
+  return v >= (hourly ? 0.2 : 0.5) ? (hourly ? v.toFixed(1) : `${Math.round(v)} ${unit || 'mm'}`) : '';
+}
+
 /** Temperature colour on an absolute scale, like Apple Weather's range bars. */
-function tempColor(t: number) {
+export function tempColor(value: number, unit = '°C') {
+  const t = unit.includes('F') ? (value - 32) / 1.8 : value;
   const stops: [number, number[]][] = [[-5, [94, 92, 230]], [3, [90, 200, 250]], [10, [52, 199, 89]], [16, [255, 214, 10]], [22, [255, 159, 10]], [30, [255, 69, 58]]];
   if (t <= stops[0][0]) return `rgb(${stops[0][1]})`;
   for (let i = 1; i < stops.length; i++) {
@@ -206,7 +214,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     // Hours: now plus the next 9.
     const hourFmt = new Intl.DateTimeFormat(this.locale, { hour: '2-digit' });
     const upcoming = this.hourly.filter((h) => new Date(h.datetime).getTime() > now.getTime() - 30 * 60000).slice(0, 10);
-    const hoursKey = JSON.stringify([this.locale, upcoming.map(h => [h.datetime, this.look(h.condition, new Date(h.datetime)), h.precipitation, h.temperature])]);
+    const hoursKey = JSON.stringify([this.locale, a.precipitation_unit, upcoming.map(h => [h.datetime, this.look(h.condition, new Date(h.datetime)), h.precipitation, h.temperature])]);
     let hoursChanged = false;
     setChildren(n.hours, hoursKey, () => {
       hoursChanged = true;
@@ -215,7 +223,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
         const cell = el('div', 'hour');
         const l = this.look(h.condition, when);
         const g = el('span', 'hglyph'); g.style.setProperty('--tint', l.tint); g.append(icon(l.glyph));
-        const rain = (h.precipitation ?? 0) >= 0.2 ? el('span', 'rain', `${(h.precipitation ?? 0).toFixed(1)}`) : el('span', 'rain', '');
+        const rain = el('span', 'rain', rainAmount(h.precipitation, a.precipitation_unit, true));
         cell.append(el('span', 'htime', i === 0 ? 'Now' : hourFmt.format(when)), g, rain, el('span', 'htemp', `${Math.round(h.temperature ?? 0)}°`));
         return cell;
       });
@@ -231,7 +239,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     const dayFmt = new Intl.DateTimeFormat(this.locale, { weekday: 'short' });
     const current = Number(a.temperature);
     // The rows change with the forecast; the current temperature only moves today's dot (below).
-    const daysKey = JSON.stringify([this.locale, Number.isFinite(current), days]);
+    const daysKey = JSON.stringify([this.locale, unit, a.precipitation_unit, Number.isFinite(current), days]);
     setChildren(n.days, daysKey, () => days.map((d, i) => {
       const when = new Date(d.datetime);
       const row = el('div', 'day');
@@ -243,12 +251,12 @@ export class FlatwhiteWeatherCard extends HTMLElement {
       const fill = el('span', 'fill');
       fill.style.left = `${((low - lo) / span) * 100}%`;
       fill.style.right = `${100 - ((high - lo) / span) * 100}%`;
-      fill.style.background = `linear-gradient(90deg, ${tempColor(low)}, ${tempColor(high)})`;
+      fill.style.background = `linear-gradient(90deg, ${tempColor(low, unit)}, ${tempColor(high, unit)})`;
       bar.append(fill);
       if (i === 0 && Number.isFinite(current)) {
         bar.append(el('span', 'dot'));
       }
-      const rain = (d.precipitation ?? 0) >= 0.5 ? `${Math.round(d.precipitation ?? 0)} mm` : '';
+      const rain = rainAmount(d.precipitation, a.precipitation_unit);
       row.append(el('span', 'dname', i === 0 ? 'Today' : dayFmt.format(new Date(d.datetime))), g, el('span', 'drain', rain), el('span', 'dlow', `${Math.round(low)}°`), bar, el('span', 'dhigh', `${Math.round(high)}°`));
       return row;
     }));
